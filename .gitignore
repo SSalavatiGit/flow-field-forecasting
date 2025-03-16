@@ -1,0 +1,13 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# data and model weights are too big for git
+data/*.npz
+data/*.npy
+*.pth
+
+# generated stuff
+*.mp4
+.ipynb_checkpoints/
