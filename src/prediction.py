@@ -62,6 +62,7 @@ def rollout(model, window, n_steps, device='cpu'):
         for _ in range(n_steps):
             next_step = model(x)  # (1, n_features)
             preds.append(next_step.cpu().numpy()[0])
-            x = torch.cat([x[:, :-1, :], next_step.unsqueeze(1)], dim=1)
+            # drop the oldest step and append the prediction at the end
+            x = torch.cat([x[:, 1:, :], next_step.unsqueeze(1)], dim=1)
 
     return np.stack(preds)
