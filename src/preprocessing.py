@@ -1,5 +1,4 @@
 import numpy as np
-import torch
 
 
 def scale_channels(data):
